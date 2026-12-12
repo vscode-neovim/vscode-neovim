@@ -27,6 +27,11 @@ jobs:
                   node-version-file: package.json
                   cache: "npm"
 
+            - name: Install unzip
+              # rhysd/action-setup-vim needs unzip, which the Windows image lacks: https://github.com/actions/runner-images/issues/15504
+              if: runner.os == 'Windows'
+              run: choco install unzip --no-progress
+
             - name: Install Neovim
               uses: rhysd/action-setup-vim@v1
               id: vim
