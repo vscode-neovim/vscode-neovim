@@ -364,6 +364,47 @@ function addWidgetsKeybindings(builder: KeybindingsBuilder): void {
     });
 }
 
+function addNotebookKeybindings(builder: KeybindingsBuilder): void {
+    const notebookWhen = "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused";
+
+    const addNotebook = (key: string, command: string, when = notebookWhen, args?: unknown) => {
+        builder.add({ key, command, when, args });
+    };
+
+    addNotebook("/", "notebook.find");
+    addNotebook("y", "notebook.cell.copy");
+    addNotebook("shift+y", "notebook.cell.copy");
+    addNotebook("d d", "notebook.cell.cut");
+    addNotebook("p", "notebook.cell.paste");
+    addNotebook("shift+p", "notebook.cell.pasteAbove");
+    addNotebook("shift+j", "notebook.cell.joinBelow");
+    addNotebook("u", "undo");
+    addNotebook("ctrl+r", "redo");
+    addNotebook("g t", "workbench.action.nextEditor");
+    addNotebook("g shift+t", "workbench.action.previousEditor");
+
+    addNotebook("z c", "notebook.cell.collapseCellInput");
+    addNotebook("z o", "notebook.cell.expandCellInput");
+    addNotebook("z m", "notebook.cell.collapseAllCellInputs");
+    addNotebook("z r", "notebook.cell.expandAllCellInputs");
+    addNotebook("z a", "notebook.cell.collapseCellInput", `${notebookWhen} && !notebookCellInputIsCollapsed`);
+    addNotebook("z a", "notebook.cell.expandCellInput", `${notebookWhen} && notebookCellInputIsCollapsed`);
+
+    const editBindings: [string, string, string][] = [
+        ["o", "notebook.cell.insertCodeCellBelow", "i"],
+        ["shift+o", "notebook.cell.insertCodeCellAbove", "i"],
+        ["i", "notebook.cell.edit", "i"],
+        ["shift+i", "notebook.cell.edit", "I"],
+        ["a", "notebook.cell.edit", "a"],
+        ["shift+a", "notebook.cell.edit", "A"],
+    ];
+    for (const [key, notebookCommand, vimKey] of editBindings) {
+        addNotebook(key, "runCommands", notebookWhen, {
+            commands: [notebookCommand, { command: "vscode-neovim.send", args: vimKey }],
+        });
+    }
+}
+
 function addVscodeIntegrationKeybindings(builder: KeybindingsBuilder): void {
     builder.add({
         command: "-workbench.action.switchWindow",
@@ -436,6 +477,7 @@ function generateKeybindings(): Keybinding[] {
     addInsertModeKeybindings(builder);
     addCmdlineKeybindings(builder);
     addWidgetsKeybindings(builder);
+    addNotebookKeybindings(builder);
     addVscodeIntegrationKeybindings(builder);
 
     return builder.build();
