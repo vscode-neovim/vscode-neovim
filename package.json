@@ -1812,6 +1812,175 @@
                 "when": "renameInputVisible"
             },
             {
+                "command": "notebook.find",
+                "key": "/",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.copy",
+                "key": "y",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.copy",
+                "key": "shift+y",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.cut",
+                "key": "d d",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.paste",
+                "key": "p",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.pasteAbove",
+                "key": "shift+p",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.joinBelow",
+                "key": "shift+j",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "undo",
+                "key": "u",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "redo",
+                "key": "ctrl+r",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "workbench.action.nextEditor",
+                "key": "g t",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "workbench.action.previousEditor",
+                "key": "g shift+t",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.collapseCellInput",
+                "key": "z c",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.expandCellInput",
+                "key": "z o",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.collapseAllCellInputs",
+                "key": "z m",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.expandAllCellInputs",
+                "key": "z r",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+            },
+            {
+                "command": "notebook.cell.collapseCellInput",
+                "key": "z a",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused && !notebookCellInputIsCollapsed"
+            },
+            {
+                "command": "notebook.cell.expandCellInput",
+                "key": "z a",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused && notebookCellInputIsCollapsed"
+            },
+            {
+                "command": "runCommands",
+                "key": "o",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused",
+                "args": {
+                    "commands": [
+                        "notebook.cell.insertCodeCellBelow",
+                        {
+                            "command": "vscode-neovim.send",
+                            "args": "i"
+                        }
+                    ]
+                }
+            },
+            {
+                "command": "runCommands",
+                "key": "shift+o",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused",
+                "args": {
+                    "commands": [
+                        "notebook.cell.insertCodeCellAbove",
+                        {
+                            "command": "vscode-neovim.send",
+                            "args": "i"
+                        }
+                    ]
+                }
+            },
+            {
+                "command": "runCommands",
+                "key": "i",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused",
+                "args": {
+                    "commands": [
+                        "notebook.cell.edit",
+                        {
+                            "command": "vscode-neovim.send",
+                            "args": "i"
+                        }
+                    ]
+                }
+            },
+            {
+                "command": "runCommands",
+                "key": "shift+i",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused",
+                "args": {
+                    "commands": [
+                        "notebook.cell.edit",
+                        {
+                            "command": "vscode-neovim.send",
+                            "args": "I"
+                        }
+                    ]
+                }
+            },
+            {
+                "command": "runCommands",
+                "key": "a",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused",
+                "args": {
+                    "commands": [
+                        "notebook.cell.edit",
+                        {
+                            "command": "vscode-neovim.send",
+                            "args": "a"
+                        }
+                    ]
+                }
+            },
+            {
+                "command": "runCommands",
+                "key": "shift+a",
+                "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused",
+                "args": {
+                    "commands": [
+                        "notebook.cell.edit",
+                        {
+                            "command": "vscode-neovim.send",
+                            "args": "A"
+                        }
+                    ]
+                }
+            },
+            {
                 "command": "-workbench.action.switchWindow",
                 "key": "ctrl+w"
             },
